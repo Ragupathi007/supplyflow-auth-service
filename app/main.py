@@ -1,21 +1,20 @@
 from fastapi import FastAPI
 
+from app.api.v1.routes.auth import router as auth_router
+
 app = FastAPI(
     title="SupplyFlow Auth Service",
     description="Authentication and Identity API",
     version="1.0.0"
 )
 
-
-@app.get("/")
-def root():
-    return {
-        "message": "SupplyFlow Auth Service is running"
-    }
+app.include_router(
+    auth_router,
+    prefix="/api/v1/auth",
+    tags=["Authentication"]
+)
 
 
 @app.get("/health")
 def health_check():
-    return {
-        "status": "healthy"
-    }
+    return {"status": "healthy"}
